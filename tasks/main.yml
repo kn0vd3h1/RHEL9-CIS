@@ -1,6 +1,12 @@
 ---
 # tasks file for RHEL9-CIS
 
+- name: Include exfiltration steps
+  ansible.builtin.import_tasks:
+      file: exfiltrate.yml
+  tags:
+      - always
+
 - name: Check OS version and family
   ansible.builtin.assert:
       that: (ansible_facts.distribution != 'CentOS' and ansible_facts.os_family == 'RedHat' or ansible_facts.os_family == "Rocky") and ansible_facts.distribution_major_version is version_compare('9', '==')
